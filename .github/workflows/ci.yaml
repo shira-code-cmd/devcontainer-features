@@ -20,6 +20,42 @@ jobs:
           validate-only: "true"
           base-path-to-features: "./src"
 
+  check-version-bump:
+    if: ${{ github.event_name == 'pull_request' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: "Require a version bump for changed features"
+        run: |
+          set -euo pipefail
+          # HEAD は PR のマージ commit。1つ目の親が最新の main になる
+          # （pull_request.base.sha は main が進んでも古いまま残ることがある）
+          BASE_SHA="${BASE_SHA:-$(git rev-parse HEAD^1)}"
+          # README.md は release 時に自動生成され、NOTES.md はその材料なので対象外
+          changed="$(git diff --name-only "${BASE_SHA}...HEAD" -- src \
+            | { grep -Ev '^src/[^/]*/(README|NOTES)\.md$' || true; } \
+            | cut -d/ -f2 | sort -u)"
+          status=0
+          for feature in ${changed}; do
+            json="src/${feature}/devcontainer-feature.json"
+            [ -f "${json}" ] || continue
+            head_ver="$(jq -r .version "${json}")"
+            base_ver="$(git show "${BASE_SHA}:${json}" 2>/dev/null | jq -r .version || true)"
+            if [ -z "${base_ver}" ]; then
+              echo "${feature}: new feature (${head_ver})"
+            elif [ "${head_ver}" != "${base_ver}" ] \
+              && [ "$(printf '%s\n%s\n' "${base_ver}" "${head_ver}" | sort -V | tail -n 1)" = "${head_ver}" ]; then
+              echo "${feature}: ${base_ver} -> ${head_ver}"
+            else
+              echo "::error file=${json}::${feature} が変更されていますが version が上がっていません (${base_ver} -> ${head_ver})"
+              status=1
+            fi
+          done
+          exit "${status}"
+
   detect-features:
     runs-on: ubuntu-latest
     outputs:
