@@ -1,0 +1,13 @@
+{
+  "name": "OpenCode",
+  "id": "opencode",
+  "version": "2.0.0",
+  "description": "OpenCode と、設定・履歴のワークスペース内（.devcontainer/.persist/opencode）への永続化",
+  "documentationURL": "https://opencode.ai",
+  "dependsOn": {
+    "ghcr.io/devcontainers/features/common-utils:2": {},
+    "ghcr.io/dirien/devcontainer-features/opencode:0": {}
+  },
+  "onCreateCommand": "/usr/local/share/opencode/init-data.sh",
+  "postCreateCommand": "opencode upgrade 2.3.2 --major"
+}

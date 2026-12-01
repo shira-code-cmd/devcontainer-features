@@ -1,8 +1,8 @@
 {
   "name": "My Setup",
   "id": "my-setup",
-  "version": "6.0.1",
-  "description": "自分の共通開発環境（VS Code拡張・設定・zsh・git/gh連携・Claude Code・OpenCode・Python）",
+  "version": "7.0.0",
+  "description": "自分の共通開発環境（VS Code拡張・設定・zsh・git/gh連携・Claude Code・Python）",
   "options": {
     "gitUserName": {
       "type": "string",
@@ -39,8 +39,7 @@
     "ghcr.io/devcontainers/features/github-cli:1": {},
     "ghcr.io/devcontainers/features/common-utils:2": {},
     "ghcr.io/devcontainers/features/node:2.1.2": {},
-    "ghcr.io/anthropics/devcontainer-features/claude-code:1": {},
-    "ghcr.io/dirien/devcontainer-features/opencode:0": {}
+    "ghcr.io/anthropics/devcontainer-features/claude-code:1": {}
   },
   "customizations": {
     "vscode": {
@@ -68,6 +67,5 @@
   "containerEnv": {
     "CLAUDE_CONFIG_DIR": "/mnt/my-setup/data/claude"
   },
-  "onCreateCommand": "/usr/local/share/my-setup/init-data.sh",
-  "postCreateCommand": "opencode upgrade 2.3.2 --major"
+  "onCreateCommand": "/usr/local/share/my-setup/init-data.sh"
 }

@@ -1,9 +1,13 @@
 ## 含まれるもの
 
-- Node.js、Claude Code、OpenCode（`dependsOn` で導入。オプションでは無効化できません）
-- gh・zsh 履歴・Claude Code・OpenCode の設定と認証情報を、ワークスペース内の `.devcontainer/.persist/` に永続化する仕組み。ホストからの mount は使わず、ホスト側の準備も不要です
+- Node.js、Claude Code（`dependsOn` で導入。オプションでは無効化できません）
+- gh・zsh 履歴・Claude Code の設定と認証情報を、ワークスペース内の `.devcontainer/.persist/` に永続化する仕組み。ホストからの mount は使わず、ホスト側の準備も不要です
   - ディレクトリは自身の `.gitignore`（`*`）で git の管理対象から外れます
   - データはプロジェクトごとに独立します。プロジェクトごとに一度 `gh auth login` と Claude の `/login` が必要です
+
+## 6.x からの移行
+
+7.0.0 で OpenCode を外し、別の [`opencode`](../opencode) Feature に分離しました。OpenCode を使うプロジェクトでは `features` に `ghcr.io/shira-code-cmd/devcontainer-features/opencode:2` を追加してください。保存先（`.devcontainer/.persist/opencode/`）は同じなので、データはそのまま引き継がれます。
 
 ## 5.x からの移行
 
@@ -11,4 +15,4 @@
 
 ## 旧 Feature からの移行
 
-`python` / `opencode` / `claude` は `my-setup` に統合され、非推奨になりました。`features` から外し、`my-setup` を `:6` にしてください。
+`python` / `claude` は `my-setup` に統合され、非推奨になりました。`features` から外し、`my-setup` を `:7` にしてください。旧 `opencode`（1.x）は `opencode:2` に更新してください。
