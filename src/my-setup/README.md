@@ -1,13 +1,13 @@
 
 # My Setup (my-setup)
 
-自分の共通開発環境（VS Code拡張・設定・zsh・git/gh連携・Claude Code・Python）
+自分の共通開発環境（VS Code拡張・設定・zsh・git/gh連携・Node.js・Python）
 
 ## Example Usage
 
 ```json
 "features": {
-    "ghcr.io/shira-code-cmd/devcontainer-features/my-setup:7": {}
+    "ghcr.io/shira-code-cmd/devcontainer-features/my-setup:8": {}
 }
 ```
 
@@ -36,10 +36,14 @@
 
 ## 含まれるもの
 
-- Node.js、Claude Code（`dependsOn` で導入。オプションでは無効化できません）
-- gh・zsh 履歴・Claude Code の設定と認証情報を、ワークスペース内の `.devcontainer/.persist/` に永続化する仕組み。ホストからの mount は使わず、ホスト側の準備も不要です
+- Node.js（`dependsOn` で導入。オプションでは無効化できません）
+- gh・zsh 履歴を、ワークスペース内の `.devcontainer/.persist/` に永続化する仕組み。ホストからの mount は使わず、ホスト側の準備も不要です
   - ディレクトリは自身の `.gitignore`（`*`）で git の管理対象から外れます
-  - データはプロジェクトごとに独立します。プロジェクトごとに一度 `gh auth login` と Claude の `/login` が必要です
+  - データはプロジェクトごとに独立します。プロジェクトごとに一度 `gh auth login` が必要です
+
+## 7.x からの移行
+
+8.0.0 で Claude Code を外し、別の [`claude`](../claude) Feature に分離しました。Claude Code を使うプロジェクトでは `features` に `ghcr.io/shira-code-cmd/devcontainer-features/claude:3` を追加してください。保存先（`.devcontainer/.persist/claude/`）は同じなので、データはそのまま引き継がれます。`CLAUDE_CONFIG_DIR` は `/mnt/claude/data` に変わります。
 
 ## 6.x からの移行
 
@@ -51,7 +55,7 @@
 
 ## 旧 Feature からの移行
 
-`python` / `claude` は `my-setup` に統合され、非推奨になりました。`features` から外し、`my-setup` を `:7` にしてください。旧 `opencode`（1.x）は `opencode:2` に更新してください。
+`python` は `my-setup` に統合され、非推奨になりました。`features` から外し、`my-setup` を `:8` にしてください。旧 `claude`（2.x）は `claude:3` に、旧 `opencode`（1.x）は `opencode:2` に更新してください。
 
 
 ---
