@@ -147,10 +147,12 @@ devcontainer features test --skip-scenarios -f my-setup -i mcr.microsoft.com/dev
 devcontainer features test --skip-scenarios -f opencode -i mcr.microsoft.com/devcontainers/base:debian .
 ```
 
-CI では以下を実行します。テストは Debian 系イメージの一般ユーザーでのみ行っており、root ユーザーや Ubuntu 系イメージでの動作は確認していません。
+PR では以下が自動で実行されます。
 
 - `devcontainer-feature.json` の検証
-- 各 Feature の自動テスト（`mcr.microsoft.com/devcontainers/base:debian`、デフォルトオプションのみ）
+- 変更した Feature の `version` が上がっているかの確認
+
+各 Feature の自動テスト（`mcr.microsoft.com/devcontainers/base:debian`、デフォルトオプションのみ）は時間がかかるため、手動実行のときだけ走ります。大きく変えたときは Actions 画面の「Run workflow」か `gh workflow run ci.yaml` で実行してください。テストは Debian 系イメージの一般ユーザーでのみ行っており、root ユーザーや Ubuntu 系イメージでの動作は確認していません。
 
 ## リリース
 

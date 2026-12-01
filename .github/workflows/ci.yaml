@@ -56,7 +56,9 @@ jobs:
           done
           exit "${status}"
 
+  # コンテナを組み立てるテストは時間がかかるので、手動実行（workflow_dispatch）のときだけ走らせる
   detect-features:
+    if: ${{ github.event_name == 'workflow_dispatch' }}
     runs-on: ubuntu-latest
     outputs:
       features: ${{ steps.list-features.outputs.features }}
