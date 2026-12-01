@@ -1,8 +1,8 @@
 {
   "name": "My Setup",
   "id": "my-setup",
-  "version": "7.0.0",
-  "description": "自分の共通開発環境（VS Code拡張・設定・zsh・git/gh連携・Claude Code・Python）",
+  "version": "8.0.0",
+  "description": "自分の共通開発環境（VS Code拡張・設定・zsh・git/gh連携・Node.js・Python）",
   "options": {
     "gitUserName": {
       "type": "string",
@@ -38,8 +38,7 @@
   "dependsOn": {
     "ghcr.io/devcontainers/features/github-cli:1": {},
     "ghcr.io/devcontainers/features/common-utils:2": {},
-    "ghcr.io/devcontainers/features/node:2.1.2": {},
-    "ghcr.io/anthropics/devcontainer-features/claude-code:1": {}
+    "ghcr.io/devcontainers/features/node:2.1.2": {}
   },
   "customizations": {
     "vscode": {
@@ -63,9 +62,6 @@
         }
       }
     }
-  },
-  "containerEnv": {
-    "CLAUDE_CONFIG_DIR": "/mnt/my-setup/data/claude"
   },
   "onCreateCommand": "/usr/local/share/my-setup/init-data.sh"
 }

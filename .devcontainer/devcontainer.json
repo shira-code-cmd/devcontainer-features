@@ -5,9 +5,10 @@
       "gitUserName": "shira-code-cmd",
       "gitUserEmail": "marty.go.go.pooh@gmail.com"
     },
+    "./features/claude": {},
     "ghcr.io/devcontainers/features/docker-in-docker:4.1.3": {}
   },
-  "initializeCommand": "rm -rf .devcontainer/features/my-setup && mkdir -p .devcontainer/features && cp -R src/my-setup .devcontainer/features/my-setup",
+  "initializeCommand": "rm -rf .devcontainer/features/my-setup && mkdir -p .devcontainer/features && cp -R src/my-setup .devcontainer/features/my-setup && rm -rf .devcontainer/features/claude && cp -R src/claude .devcontainer/features/claude",
   "postCreateCommand": "npm install -g @devcontainers/cli",
   "customizations": {
     "vscode": {
