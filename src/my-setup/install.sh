@@ -32,6 +32,11 @@ fi
 
 packages=()
 
+# git is not included in some minimal images (e.g. debian:latest).
+if ! command -v git >/dev/null 2>&1; then
+    packages+=(git)
+fi
+
 if ! command -v zsh >/dev/null 2>&1; then
     packages+=(zsh)
 fi
@@ -114,18 +119,6 @@ fi
 chown "${USER_NAME}:${USER_GROUP}" "${ZSHRC}"
 
 # ---- git ----
-
-# git is not included in some minimal images (e.g. debian:latest).
-if ! command -v git >/dev/null 2>&1; then
-    if ! command -v apt-get >/dev/null 2>&1; then
-        echo "my-setup requires git, and only supports Debian/Ubuntu-based images (apt-get not found)." >&2
-        exit 1
-    fi
-
-    apt-get update
-    DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends git
-    rm -rf /var/lib/apt/lists/*
-fi
 
 git_config_global() {
     HOME="${USER_HOME}" git config --global "$@"
