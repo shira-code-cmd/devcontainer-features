@@ -167,8 +167,7 @@ set -e
 workspace="\${1:-\$PWD}"
 data="\${workspace}/.devcontainer/.persist"
 
-mkdir -p "\${data}"/gh "\${data}"/zsh-history "\${data}"/claude \\
-    "\${data}"/opencode/config "\${data}"/opencode/data "\${data}"/opencode/state
+mkdir -p "\${data}"/gh "\${data}"/zsh-history "\${data}"/claude
 chmod 700 "\${data}"
 # The directory ignores itself, so tokens and history are never committed.
 if [ ! -f "\${data}/.gitignore" ]; then
@@ -196,7 +195,18 @@ link_dir() {
         fi
     fi
 
-    mkdir -p "$(dirname "$link")"
+    # Create missing parents (e.g. ~/.local/share) owned by the user, not root.
+    local dir
+    dir="$(dirname "$link")"
+    local missing=()
+    while [ ! -d "$dir" ]; do
+        missing+=("$dir")
+        dir="$(dirname "$dir")"
+    done
+    if [ ${#missing[@]} -gt 0 ]; then
+        mkdir -p "${missing[0]}"
+        chown "${USER_NAME}:${USER_GROUP}" "${missing[@]}"
+    fi
     ln -s "$target" "$link"
     chown -h "${USER_NAME}:${USER_GROUP}" "$link"
 }
@@ -208,14 +218,3 @@ link_dir "${USER_HOME}/.config/gh" "${DATA_DIR}/gh"
 # CLAUDE_CONFIG_DIR points at ${DATA_DIR}/claude, so ~/.claude.json is stored
 # inside it. Keep ~/.claude usable for paths that do not honor CLAUDE_CONFIG_DIR.
 link_dir "${USER_HOME}/.claude" "${DATA_DIR}/claude"
-
-# ---- OpenCode ----
-
-link_dir "${USER_HOME}/.config/opencode" "${DATA_DIR}/opencode/config"
-link_dir "${USER_HOME}/.local/share/opencode" "${DATA_DIR}/opencode/data"
-link_dir "${USER_HOME}/.local/state/opencode" "${DATA_DIR}/opencode/state"
-
-# Make opencode available regardless of the shell's login configuration.
-if [ -x "${USER_HOME}/.opencode/bin/opencode" ]; then
-    ln -sf "${USER_HOME}/.opencode/bin/opencode" /usr/local/bin/opencode
-fi

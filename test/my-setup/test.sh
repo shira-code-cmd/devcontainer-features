@@ -18,7 +18,7 @@ export WS D=/mnt/my-setup/data
 
 # Persistent data
 check "anchor points to the workspace" bash -c "[ \"\$(readlink \$D)\" = \"\$WS/.devcontainer/.persist\" ]"
-check "links point to the data dir" bash -c "[ \"\$(readlink ~/.config/gh)\" = \$D/gh ] && [ \"\$(readlink ~/.claude)\" = \$D/claude ] && [ \"\$(readlink ~/.local/share/opencode)\" = \$D/opencode/data ]"
+check "links point to the data dir" bash -c "[ \"\$(readlink ~/.config/gh)\" = \$D/gh ] && [ \"\$(readlink ~/.claude)\" = \$D/claude ]"
 check "data is writable and not tracked by git" bash -c "touch ~/.config/gh/hosts.yml \$D/zsh-history/.w \$CLAUDE_CONFIG_DIR/.w && [ -z \"\$(git -C \"\$WS\" status --porcelain)\" ]"
 
 # zsh
@@ -34,8 +34,8 @@ check "interactive zsh starts" bash -c "TERM=xterm-256color zsh -i -c 'exit 0'"
 check "git and gh are available" bash -c "command -v git && command -v gh"
 check "credential helpers are configured" bash -c "git config --global --get-all credential.https://github.com.helper | grep -qF '!gh auth git-credential' && git config --global --get-all credential.https://gist.github.com.helper | grep -qF '!gh auth git-credential'"
 
-# Claude Code / OpenCode
-check "claude and opencode are available" bash -c "command -v claude && command -v opencode"
+# Claude Code
+check "claude is available" bash -c "command -v claude"
 check "CLAUDE_CONFIG_DIR is set" bash -c "[ \"\$CLAUDE_CONFIG_DIR\" = /mnt/my-setup/data/claude ]"
 
 # Report result
