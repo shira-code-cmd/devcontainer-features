@@ -7,12 +7,17 @@
 
 | Feature | 内容 |
 | --- | --- |
-| [`my-setup`](src/my-setup) | 共通の VS Code 拡張・設定（Python / Ruff 含む）、zsh 環境（starship など）、Git のユーザー設定と GitHub CLI 連携、Node.js、Claude Code と、それぞれの設定・認証情報のワークスペース内への永続化 |
+| [`my-setup`](src/my-setup) | 共通の VS Code 拡張・設定（Python / Ruff 含む）、zsh 環境（starship など）、Git のユーザー設定と GitHub CLI 連携、Node.js と、gh の認証情報・zsh 履歴のワークスペース内への永続化 |
+| [`claude`](src/claude) | Claude Code と、設定・認証情報のワークスペース内への永続化 |
 | [`opencode`](src/opencode) | OpenCode と、設定・履歴のワークスペース内への永続化。使うプロジェクトだけ追加する |
 
 `my-setup` は VS Code の Python 設定だけを提供します。Python 本体や pip パッケージはベースイメージ／プロジェクト側で用意してください。
 
-`my-setup` の依存 Feature（Node.js・Claude Code）や拡張は静的に宣言されるため、オプションでは無効化できません。常にすべて入ります。
+`my-setup` の依存 Feature（Node.js・GitHub CLI）や拡張は静的に宣言されるため、オプションでは無効化できません。常にすべて入ります。
+
+### 7.x からの移行
+
+8.0.0 で Claude Code を `my-setup` から外し、[`claude`](src/claude) Feature に分離しました。Claude Code を使うプロジェクトでは `features` に `ghcr.io/shira-code-cmd/devcontainer-features/claude:3` を追加してください。保存先は同じなので、ログイン情報・設定・memory はそのまま引き継がれます。
 
 ### 6.x からの移行
 
@@ -20,7 +25,7 @@
 
 ### 3.x からの移行
 
-`python` / `claude` の各 Feature はソースを削除しました（公開済みの旧バージョンは ghcr に残ります）。`features` から外し、`my-setup` を `:7` にしてください。旧 `opencode`（1.x）は `opencode:2` に更新してください。
+`python` Feature はソースを削除しました（公開済みの旧バージョンは ghcr に残ります）。`features` から外し、`my-setup` を `:8` にしてください。旧 `claude`（2.x）は `claude:3` に、旧 `opencode`（1.x）は `opencode:2` に更新してください。
 
 ### 5.x からの移行
 
@@ -34,21 +39,21 @@ cp -a "$MY_DEVCONTAINER_DATA_DIR"/. <ワークスペース>/.devcontainer/.persi
 
 ## データの保存先
 
-`my-setup` と `opencode` は、認証情報・設定・履歴をワークスペース内の `.devcontainer/.persist/` に保存します。ホストからの mount も名前付きボリュームも使わないので、ホスト側での準備は要りません。ワークスペースは devcontainer が元々コンテナに見せているフォルダなので、rebuild してもデータは残ります。
+`my-setup`・`claude`・`opencode` は、認証情報・設定・履歴をワークスペース内の `.devcontainer/.persist/` に保存します。ホストからの mount も名前付きボリュームも使わないので、ホスト側での準備は要りません。ワークスペースは devcontainer が元々コンテナに見せているフォルダなので、rebuild してもデータは残ります。
 
 ```
 <ワークスペース>/.devcontainer/.persist/
 ├── .gitignore        # 中身は「*」。このディレクトリごと git の管理対象から外れる
 ├── gh/               # ~/.config/gh
 ├── zsh-history/      # zsh の HISTFILE
-├── claude/           # CLAUDE_CONFIG_DIR（~/.claude）
+├── claude/           # claude Feature を使う場合のみ。CLAUDE_CONFIG_DIR（~/.claude）
 └── opencode/         # opencode Feature を使う場合のみ
     ├── config/       # ~/.config/opencode
     ├── data/         # ~/.local/share/opencode
     └── state/        # ~/.local/state/opencode
 ```
 
-- ビルド時のコンテナには、ワークスペースの場所がまだ分かりません。そのため、上記の各パスはまず固定のアンカー `/mnt/my-setup/data`（opencode は `/mnt/opencode/data`）経由の symlink にしておきます。コンテナ作成時に `onCreateCommand` の `/usr/local/share/my-setup/init-data.sh`（opencode は `/usr/local/share/opencode/init-data.sh`）がディレクトリを作り、アンカーをワークスペースへ向けます
+- ビルド時のコンテナには、ワークスペースの場所がまだ分かりません。そのため、上記の各パスはまず固定のアンカー `/mnt/my-setup/data`（claude は `/mnt/claude/data`、opencode は `/mnt/opencode/data`）経由の symlink にしておきます。コンテナ作成時に各 Feature の `onCreateCommand`（`/usr/local/share/<feature>/init-data.sh`）がディレクトリを作り、アンカーをワークスペースへ向けます
 - ディレクトリは自身の `.gitignore` で ignore されるため、各リポジトリの `.gitignore` に追記する必要はありません
 - データはプロジェクトごとに独立します。プロジェクトごとに一度 `gh auth login` と Claude の `/login` が必要です
 - トークンは平文で保存されます。git には入りませんが、`docker build .` のビルドコンテキストや zip にしたフォルダには含まれます。必要なら `.dockerignore` に `.devcontainer/.persist` を追加してください
@@ -59,10 +64,12 @@ cp -a "$MY_DEVCONTAINER_DATA_DIR"/. <ワークスペース>/.devcontainer/.persi
 {
   "image": "mcr.microsoft.com/devcontainers/python:3.14-trixie",
   "features": {
-    "ghcr.io/shira-code-cmd/devcontainer-features/my-setup:7": {
+    "ghcr.io/shira-code-cmd/devcontainer-features/my-setup:8": {
       "gitUserName": "your-name",
       "gitUserEmail": "you@example.com"
     },
+    // Claude Code を使う場合
+    "ghcr.io/shira-code-cmd/devcontainer-features/claude:3": {},
     // OpenCode を使う場合だけ追加
     "ghcr.io/shira-code-cmd/devcontainer-features/opencode:2": {}
   },
@@ -122,13 +129,16 @@ cp -a "$MY_DEVCONTAINER_DATA_DIR"/. <ワークスペース>/.devcontainer/.persi
 
 `git-config` と `zsh` Feature は廃止しました（公開済みの旧バージョンは ghcr に残ります）。`my-setup:3` に置き換え、`git-config` のオプションをそのまま `my-setup` に渡してください。
 
-#### Claude Code
+### `claude`
+
+Claude Code を使うプロジェクトに追加する Feature です。
 
 - 本体は `dependsOn` で導入されます（`anthropics/devcontainer-features/claude-code`）。Node.js も自動で入ります
-- `CLAUDE_CONFIG_DIR=/mnt/my-setup/data/claude`（実体は `.devcontainer/.persist/claude`）を設定します（コンテナ内の `~/.claude` は symlink）
+- `CLAUDE_CONFIG_DIR=/mnt/claude/data`（実体は `.devcontainer/.persist/claude`）を設定します（コンテナ内の `~/.claude` は symlink）
   - 状態ファイル `.claude.json` もこのディレクトリに保存されるため、ホストの `~/.claude.json` とは共有されません。初回起動時にオンボーディングが表示されることがあります
   - macOS ホストでは認証情報が Keychain に保存されるため、プロジェクトごとにコンテナ内で一度 `/login` してください（`.credentials.json` に保存され、rebuild 後も維持されます）
 - 既存の `~/.claude` を引き継ぐ場合は、Claude を終了してから `cp -a ~/.claude/. <ワークスペース>/.devcontainer/.persist/claude/` でコピーしてください
+- `my-setup` なしでも動きます
 
 ### `opencode`
 
@@ -144,6 +154,7 @@ Feature の追加・変更後は、リポジトリの devcontainer 内でテス�
 
 ```bash
 devcontainer features test --skip-scenarios -f my-setup -i mcr.microsoft.com/devcontainers/base:debian .
+devcontainer features test --skip-scenarios -f claude -i mcr.microsoft.com/devcontainers/base:debian .
 devcontainer features test --skip-scenarios -f opencode -i mcr.microsoft.com/devcontainers/base:debian .
 ```
 

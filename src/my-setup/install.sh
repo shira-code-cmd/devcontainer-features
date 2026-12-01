@@ -167,7 +167,7 @@ set -e
 workspace="\${1:-\$PWD}"
 data="\${workspace}/.devcontainer/.persist"
 
-mkdir -p "\${data}"/gh "\${data}"/zsh-history "\${data}"/claude
+mkdir -p "\${data}"/gh "\${data}"/zsh-history
 chmod 700 "\${data}"
 # The directory ignores itself, so tokens and history are never committed.
 if [ ! -f "\${data}/.gitignore" ]; then
@@ -212,9 +212,3 @@ link_dir() {
 }
 
 link_dir "${USER_HOME}/.config/gh" "${DATA_DIR}/gh"
-
-# ---- Claude Code ----
-
-# CLAUDE_CONFIG_DIR points at ${DATA_DIR}/claude, so ~/.claude.json is stored
-# inside it. Keep ~/.claude usable for paths that do not honor CLAUDE_CONFIG_DIR.
-link_dir "${USER_HOME}/.claude" "${DATA_DIR}/claude"
