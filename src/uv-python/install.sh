@@ -7,10 +7,12 @@ USER_NAME="${_REMOTE_USER:-root}"
 
 PYTHON_VERSION="${VERSION:-3.14}"
 UV_VERSION="${UVVERSION:-latest}"
+PLAYWRIGHT_VERSION="${PLAYWRIGHT:-none}"
 
 # Keep in sync with containerEnv in devcontainer-feature.json.
 VENV_DIR="/opt/venv"
 PYTHON_DIR="/opt/python"
+BROWSERS_DIR="/ms-playwright"
 VENV_GROUP="uv-python"
 
 if ! command -v apt-get >/dev/null 2>&1; then
@@ -51,6 +53,24 @@ fi
 UV_PYTHON_INSTALL_DIR="${PYTHON_DIR}" uv --no-cache venv \
     --managed-python --python "${PYTHON_VERSION}" --seed "${VENV_DIR}"
 
+# ---- Playwright ----
+
+# Always create the directory so that the user can install browsers later.
+mkdir -p "${BROWSERS_DIR}"
+
+if [ "${PLAYWRIGHT_VERSION}" != "none" ]; then
+    playwright_package="playwright"
+    if [ "${PLAYWRIGHT_VERSION}" != "latest" ]; then
+        playwright_package="playwright==${PLAYWRIGHT_VERSION}"
+    fi
+    uv --no-cache pip install --python "${VENV_DIR}/bin/python" "${playwright_package}"
+    PLAYWRIGHT_BROWSERS_PATH="${BROWSERS_DIR}" \
+        "${VENV_DIR}/bin/playwright" install --with-deps chromium
+    rm -rf /var/lib/apt/lists/*
+fi
+
+# ---- permissions ----
+
 # The remote user must be able to install packages. updateRemoteUserUID may
 # change the UID after build, so grant access by group instead of ownership.
 if ! getent group "${VENV_GROUP}" >/dev/null; then
@@ -59,6 +79,8 @@ fi
 if [ "${USER_NAME}" != "root" ]; then
     usermod -aG "${VENV_GROUP}" "${USER_NAME}"
 fi
-chgrp -R "${VENV_GROUP}" "${VENV_DIR}"
-chmod -R g+rwX "${VENV_DIR}"
-find "${VENV_DIR}" -type d -exec chmod g+s {} +
+for dir in "${VENV_DIR}" "${BROWSERS_DIR}"; do
+    chgrp -R "${VENV_GROUP}" "${dir}"
+    chmod -R g+rwX "${dir}"
+    find "${dir}" -type d -exec chmod g+s {} +
+done
