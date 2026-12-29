@@ -1,5 +1,6 @@
 {
   "image": "debian:trixie-slim",
+  "remoteUser": "vscode",
   "features": {
     "ghcr.io/shira-code-cmd/devcontainer-features/my-setup:8": {
       "gitUserName": "shira-code-cmd",
