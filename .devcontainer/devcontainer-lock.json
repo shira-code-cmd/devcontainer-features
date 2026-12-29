@@ -21,9 +21,9 @@
       "integrity": "sha256:20ac718cc67e7999a9d3fbb8387f1a3a5d53ecbd41fe7c075ebadb8e9b431b17"
     },
     "ghcr.io/shira-code-cmd/devcontainer-features/my-setup:8": {
-      "version": "8.0.0",
-      "resolved": "ghcr.io/shira-code-cmd/devcontainer-features/my-setup@sha256:3c27ac5555c20141f356c054ff668556d95809f1b33fde8c13637596bf922640",
-      "integrity": "sha256:3c27ac5555c20141f356c054ff668556d95809f1b33fde8c13637596bf922640",
+      "version": "8.0.1",
+      "resolved": "ghcr.io/shira-code-cmd/devcontainer-features/my-setup@sha256:981896d0b5ce0641c26a9363a9490b086dfdc9aa42e92b9dca5ab4373ca394c6",
+      "integrity": "sha256:981896d0b5ce0641c26a9363a9490b086dfdc9aa42e92b9dca5ab4373ca394c6",
       "dependsOn": [
         "ghcr.io/devcontainers/features/github-cli:1",
         "ghcr.io/devcontainers/features/common-utils:2",
