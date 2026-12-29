@@ -15,7 +15,7 @@ OpenCode と、設定・履歴のワークスペース内（.devcontainer/.persi
 
 ## 含まれるもの
 
-- OpenCode 本体（`ghcr.io/dirien/devcontainer-features/opencode` を `dependsOn` で導入）。コンテナ作成時に `opencode upgrade 2.3.2 --major` を実行します
+- OpenCode 本体（`ghcr.io/dirien/devcontainer-features/opencode` を `dependsOn` で導入）。ビルド時点の最新版（v2 系）が入ります
 - 設定・履歴 DB・状態を、ワークスペース内の `.devcontainer/.persist/opencode/` に永続化する仕組み。ホストからの mount は使わず、ホスト側の準備も不要です
   - `~/.config/opencode` → `.devcontainer/.persist/opencode/config`
   - `~/.local/share/opencode` → `.devcontainer/.persist/opencode/data`
