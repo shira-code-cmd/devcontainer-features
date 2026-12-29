@@ -17,6 +17,7 @@ uv と、uv で導入した Python の仮想環境（/opt/venv）、VS Code の 
 |-----|-----|-----|-----|
 | version | 導入する Python のバージョン（uv python install に渡せる形式。例: 3.14、3.13.5） | string | 3.14 |
 | uvVersion | 導入する uv のバージョン（イメージに uv が既にある場合は、それをそのまま使う） | string | latest |
+| playwright | Playwright と Chromium（OS の依存ライブラリ含む）を導入する。none・latest・バージョン（例: 1.58.0） | string | none |
 
 ## Customizations
 
@@ -50,6 +51,18 @@ Feature は Dockerfile の後に実行されるため、Dockerfile の中では�
 ```
 
 イメージに `/opt/venv` が既にある場合は、上書きせずにエラーで止まります。
+
+## Playwright
+
+`playwright` オプションを指定すると、`playwright` パッケージと Chromium（OS の依存ライブラリ含む）をビルド中に入れます。既定は `none`（入れない）です。
+
+```jsonc
+"ghcr.io/shira-code-cmd/devcontainer-features/uv-python:1": { "playwright": "latest" }
+```
+
+- ブラウザは `/ms-playwright`（`PLAYWRIGHT_BROWSERS_PATH`）に入ります
+- Chromium はイメージに含まれるため、`requirements.txt` を変えても再ダウンロードされません
+- `requirements.txt` で `playwright` のバージョンを固定する場合は、オプションにも同じバージョンを指定してください。ずれると、対応する Chromium が見つからず起動できません
 
 
 ---
