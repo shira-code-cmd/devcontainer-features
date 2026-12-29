@@ -8,6 +8,5 @@
     "ghcr.io/devcontainers/features/common-utils:2": {},
     "ghcr.io/dirien/devcontainer-features/opencode:0": {}
   },
-  "onCreateCommand": "/usr/local/share/opencode/init-data.sh",
-  "postCreateCommand": "opencode upgrade 2.3.2 --major"
+  "onCreateCommand": "/usr/local/share/opencode/init-data.sh"
 }

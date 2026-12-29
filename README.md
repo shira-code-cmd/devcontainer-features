@@ -145,7 +145,7 @@ Claude Code を使うプロジェクトに追加する Feature です。
 
 OpenCode を使うプロジェクトだけに追加する Feature です。
 
-- 本体は `dependsOn` で導入されます（`dirien/devcontainer-features/opencode`）。コンテナ作成時に `opencode upgrade 2.3.2 --major` を実行します
+- 本体は `dependsOn` で導入されます（`dirien/devcontainer-features/opencode`）。ビルド時点の最新版（v2 系）が入ります
 - 設定・履歴 DB・状態は `.devcontainer/.persist/opencode/{config,data,state}` に保存されます（`~/.config/opencode`、`~/.local/share/opencode`、`~/.local/state/opencode` は symlink）
 - `my-setup` なしでも動きます。`.devcontainer/.persist/.gitignore` はどちらの Feature も、なければ作成します
 
