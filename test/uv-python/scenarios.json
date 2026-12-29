@@ -1,0 +1,12 @@
+{
+  "playwright": {
+    "image": "debian:trixie-slim",
+    "remoteUser": "vscode",
+    "features": {
+      "ghcr.io/devcontainers/features/common-utils:2": {},
+      "uv-python": {
+        "playwright": "latest"
+      }
+    }
+  }
+}

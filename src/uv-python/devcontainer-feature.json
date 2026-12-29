@@ -1,7 +1,7 @@
 {
   "name": "uv + Python",
   "id": "uv-python",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "uv と、uv で導入した Python の仮想環境（/opt/venv）、VS Code の Python 拡張・設定",
   "documentationURL": "https://docs.astral.sh/uv/",
   "options": {
@@ -16,12 +16,19 @@
       "proposals": ["latest"],
       "default": "latest",
       "description": "導入する uv のバージョン（イメージに uv が既にある場合は、それをそのまま使う）"
+    },
+    "playwright": {
+      "type": "string",
+      "proposals": ["none", "latest"],
+      "default": "none",
+      "description": "Playwright と Chromium（OS の依存ライブラリ含む）を導入する。none・latest・バージョン（例: 1.58.0）"
     }
   },
   "containerEnv": {
     "VIRTUAL_ENV": "/opt/venv",
     "UV_PROJECT_ENVIRONMENT": "/opt/venv",
     "UV_LINK_MODE": "copy",
+    "PLAYWRIGHT_BROWSERS_PATH": "/ms-playwright",
     "PATH": "/opt/venv/bin:${PATH}"
   },
   "customizations": {
