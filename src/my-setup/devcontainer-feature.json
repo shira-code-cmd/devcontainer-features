@@ -1,7 +1,7 @@
 {
   "name": "My Setup",
   "id": "my-setup",
-  "version": "8.0.0",
+  "version": "8.0.1",
   "description": "自分の共通開発環境（VS Code拡張・設定・zsh・git/gh連携・Node.js・Python）",
   "options": {
     "gitUserName": {

@@ -4,7 +4,13 @@ set -e
 echo "Activating feature 'claude'"
 
 USER_NAME="${_REMOTE_USER:-root}"
-USER_HOME="${_REMOTE_USER_HOME:-/root}"
+# _REMOTE_USER_HOME is resolved before any Feature runs, so it is empty when
+# common-utils (dependsOn) has only just created the user. Look it up again.
+USER_HOME="${_REMOTE_USER_HOME:-$(getent passwd "${USER_NAME}" | cut -d: -f6)}"
+if [ -z "${USER_HOME}" ]; then
+    echo "ERROR: could not find the home directory of '${USER_NAME}'." >&2
+    exit 1
+fi
 USER_GROUP="$(id -gn "${USER_NAME}")"
 
 # Persistent data lives in <workspace>/.devcontainer/.persist/claude. The

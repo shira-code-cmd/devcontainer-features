@@ -10,8 +10,9 @@
 | [`my-setup`](src/my-setup) | 共通の VS Code 拡張・設定（Python / Ruff 含む）、zsh 環境（starship など）、Git のユーザー設定と GitHub CLI 連携、Node.js と、gh の認証情報・zsh 履歴のワークスペース内への永続化 |
 | [`claude`](src/claude) | Claude Code と、設定・認証情報のワークスペース内への永続化 |
 | [`opencode`](src/opencode) | OpenCode と、設定・履歴のワークスペース内への永続化。使うプロジェクトだけ追加する |
+| [`uv-python`](src/uv-python) | uv と、uv で導入した Python の仮想環境（`/opt/venv`）、VS Code の Python / Ruff 拡張・設定。使うプロジェクトだけ追加する |
 
-`my-setup` は VS Code の Python 設定だけを提供します。Python 本体や pip パッケージはベースイメージ／プロジェクト側で用意してください。
+`my-setup` は VS Code の Python 設定だけを提供します。Python 本体が必要なプロジェクトでは [`uv-python`](src/uv-python) を追加するか、ベースイメージで用意してください。pip パッケージは `postCreateCommand` などプロジェクト側で入れます。
 
 `my-setup` の依存 Feature（Node.js・GitHub CLI）や拡張は静的に宣言されるため、オプションでは無効化できません。常にすべて入ります。
 
@@ -144,7 +145,7 @@ Claude Code を使うプロジェクトに追加する Feature です。
 
 OpenCode を使うプロジェクトだけに追加する Feature です。
 
-- 本体は `dependsOn` で導入されます（`dirien/devcontainer-features/opencode`）。コンテナ作成時に `opencode upgrade 2.3.2 --major` を実行します
+- 本体は `dependsOn` で導入されます（`dirien/devcontainer-features/opencode`）。ビルド時点の最新版（v2 系）が入ります
 - 設定・履歴 DB・状態は `.devcontainer/.persist/opencode/{config,data,state}` に保存されます（`~/.config/opencode`、`~/.local/share/opencode`、`~/.local/state/opencode` は symlink）
 - `my-setup` なしでも動きます。`.devcontainer/.persist/.gitignore` はどちらの Feature も、なければ作成します
 
