@@ -1,0 +1,15 @@
+{
+  "split_features": {
+    "image": "debian:trixie-slim",
+    "remoteUser": "vscode",
+    "features": {
+      "my-setup": {},
+      "zsh": {},
+      "git-config": {
+        "gitUserName": "Test User",
+        "gitUserEmail": "test@example.com"
+      },
+      "node-dev": {}
+    }
+  }
+}

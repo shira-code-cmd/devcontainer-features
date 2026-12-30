@@ -1,9 +1,22 @@
 ## 含まれるもの
 
-- Node.js（`dependsOn` で導入。オプションでは無効化できません）
-- gh・zsh 履歴を、ワークスペース内の `.devcontainer/.persist/` に永続化する仕組み。ホストからの mount は使わず、ホスト側の準備も不要です
-  - ディレクトリは自身の `.gitignore`（`*`）で git の管理対象から外れます
-  - データはプロジェクトごとに独立します。プロジェクトごとに一度 `gh auth login` が必要です
+どのプロジェクトでも使う VS Code の拡張・設定だけを含みます。zsh・git / gh・Node.js・Python は、それぞれ [`zsh`](../zsh)・[`git-config`](../git-config)・[`node-dev`](../node-dev)・[`uv-python`](../uv-python) を追加してください。
+
+## 8.x からの移行
+
+9.0.0 で `my-setup` を用途ごとに分け、共通の VS Code 設定だけを残しました。使うものを `features` に追加してください。
+
+| 8.x で入っていたもの | 9.0.0 以降 |
+| --- | --- |
+| zsh・starship・コマンド履歴 | `ghcr.io/shira-code-cmd/devcontainer-features/zsh:2` |
+| git・gh・Git 拡張、`gitUserName` / `gitUserEmail` | `ghcr.io/shira-code-cmd/devcontainer-features/git-config:2` |
+| Node.js | `ghcr.io/shira-code-cmd/devcontainer-features/node-dev:1`（`claude` を使う場合は `claude` が自動で入れます） |
+| Python / Ruff の拡張・設定 | `ghcr.io/shira-code-cmd/devcontainer-features/uv-python:1` |
+
+- `gitUserName` / `gitUserEmail` と zsh のオプションは、名前を変えずに新しい Feature へ移してください。`my-setup` に残しても効きません
+- 保存先（`.devcontainer/.persist/gh/`・`zsh-history/`）は同じなので、gh のログインとコマンド履歴はそのまま引き継がれます
+- `uv-python` を使わずに Python を書いているプロジェクトでは、拡張（`ms-python.python`・`charliermarsh.ruff`）と設定を `devcontainer.json` に直接書いてください
+- 8.x の `python-envs.defaultEnvManager`（`ms-python.python:system`）は廃止しました
 
 ## 7.x からの移行
 
@@ -19,4 +32,4 @@
 
 ## 旧 Feature からの移行
 
-`python` は `my-setup` に統合され、非推奨になりました。`features` から外し、`my-setup` を `:8` にしてください。旧 `claude`（2.x）は `claude:3` に、旧 `opencode`（1.x）は `opencode:2` に更新してください。
+旧 `python` は廃止しました。`features` から外し、`uv-python:1` を追加してください。旧 `claude`（2.x）は `claude:3` に、旧 `opencode`（1.x）は `opencode:2` に更新してください。

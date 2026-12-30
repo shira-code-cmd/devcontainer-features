@@ -5,7 +5,7 @@
   - `CLAUDE_CONFIG_DIR=/mnt/claude/data`（実体は `.devcontainer/.persist/claude`）を設定します。コンテナ内の `~/.claude` も同じ場所への symlink です
   - 状態ファイル `.claude.json` もこのディレクトリに保存されるため、ホストの `~/.claude.json` とは共有されません。初回起動時にオンボーディングが表示されることがあります
   - データはプロジェクトごとに独立します。プロジェクトごとにコンテナ内で一度 `/login` してください（`.credentials.json` に保存され、rebuild 後も維持されます）
-  - `.devcontainer/.persist/` は自身の `.gitignore`（`*`）で git の管理対象から外れます。`my-setup` と併用しても、単独でも同じです
+  - `.devcontainer/.persist/` は自身の `.gitignore`（`*`）で git の管理対象から外れます。`zsh` や `git-config` と併用しても、単独でも同じです
 - 既存の `~/.claude` を引き継ぐ場合は、Claude を終了してから `cp -a ~/.claude/. <ワークスペース>/.devcontainer/.persist/claude/` でコピーしてください
 
 ## my-setup 7.x からの移行

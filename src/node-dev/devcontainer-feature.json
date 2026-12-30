@@ -1,0 +1,19 @@
+{
+  "name": "Node.js Dev",
+  "id": "node-dev",
+  "version": "1.0.0",
+  "description": "Node.js と、VS Code の ESLint 拡張・設定",
+  "dependsOn": {
+    "ghcr.io/devcontainers/features/node:2.1.2": {}
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": ["dbaeumer.vscode-eslint"],
+      "settings": {
+        "editor.codeActionsOnSave": {
+          "source.fixAll.eslint": "explicit"
+        }
+      }
+    }
+  }
+}
