@@ -20,14 +20,37 @@
       "resolved": "ghcr.io/devcontainers/features/node@sha256:20ac718cc67e7999a9d3fbb8387f1a3a5d53ecbd41fe7c075ebadb8e9b431b17",
       "integrity": "sha256:20ac718cc67e7999a9d3fbb8387f1a3a5d53ecbd41fe7c075ebadb8e9b431b17"
     },
-    "ghcr.io/shira-code-cmd/devcontainer-features/my-setup:8": {
-      "version": "8.0.1",
-      "resolved": "ghcr.io/shira-code-cmd/devcontainer-features/my-setup@sha256:981896d0b5ce0641c26a9363a9490b086dfdc9aa42e92b9dca5ab4373ca394c6",
-      "integrity": "sha256:981896d0b5ce0641c26a9363a9490b086dfdc9aa42e92b9dca5ab4373ca394c6",
+    "ghcr.io/shira-code-cmd/devcontainer-features/git-config:2": {
+      "version": "2.0.0",
+      "resolved": "ghcr.io/shira-code-cmd/devcontainer-features/git-config@sha256:fbf91e6538e22402767a827a71f26a1fa08e59167a49b63e300278cf81683e0b",
+      "integrity": "sha256:fbf91e6538e22402767a827a71f26a1fa08e59167a49b63e300278cf81683e0b",
       "dependsOn": [
         "ghcr.io/devcontainers/features/github-cli:1",
-        "ghcr.io/devcontainers/features/common-utils:2",
+        "ghcr.io/devcontainers/features/common-utils:2"
+      ]
+    },
+    "ghcr.io/shira-code-cmd/devcontainer-features/my-setup:9": {
+      "version": "9.0.0",
+      "resolved": "ghcr.io/shira-code-cmd/devcontainer-features/my-setup@sha256:57b01fbb399ea82c8bb92b02acee9950640d5676805781ae9bc0abc0db5b9c85",
+      "integrity": "sha256:57b01fbb399ea82c8bb92b02acee9950640d5676805781ae9bc0abc0db5b9c85",
+      "dependsOn": [
+        "ghcr.io/devcontainers/features/common-utils:2"
+      ]
+    },
+    "ghcr.io/shira-code-cmd/devcontainer-features/node-dev:1": {
+      "version": "1.0.0",
+      "resolved": "ghcr.io/shira-code-cmd/devcontainer-features/node-dev@sha256:aeb625068f36a02ebb55cd49a4066357e32ebb8b86ed2312b5b56f6716893065",
+      "integrity": "sha256:aeb625068f36a02ebb55cd49a4066357e32ebb8b86ed2312b5b56f6716893065",
+      "dependsOn": [
         "ghcr.io/devcontainers/features/node:2.1.2"
+      ]
+    },
+    "ghcr.io/shira-code-cmd/devcontainer-features/zsh:2": {
+      "version": "2.0.0",
+      "resolved": "ghcr.io/shira-code-cmd/devcontainer-features/zsh@sha256:b314928945056bf28900f86ca2379e132eb593365a6d39081b662ba66212c6da",
+      "integrity": "sha256:b314928945056bf28900f86ca2379e132eb593365a6d39081b662ba66212c6da",
+      "dependsOn": [
+        "ghcr.io/devcontainers/features/common-utils:2"
       ]
     }
   }

@@ -2,7 +2,10 @@
   "image": "debian:trixie-slim",
   "remoteUser": "vscode",
   "features": {
-    "ghcr.io/shira-code-cmd/devcontainer-features/my-setup:8": {
+    "ghcr.io/shira-code-cmd/devcontainer-features/my-setup:9": {},
+    "ghcr.io/shira-code-cmd/devcontainer-features/zsh:2": {},
+    "ghcr.io/shira-code-cmd/devcontainer-features/node-dev:1": {},
+    "ghcr.io/shira-code-cmd/devcontainer-features/git-config:2": {
       "gitUserName": "shira-code-cmd",
       "gitUserEmail": "marty.go.go.pooh@gmail.com"
     },
