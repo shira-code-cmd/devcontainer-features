@@ -1,0 +1,32 @@
+{
+  "name": "Git Config",
+  "id": "git-config",
+  "version": "2.0.0",
+  "description": "Git のユーザー設定と GitHub CLI 連携、VS Code の Git 拡張、gh の認証情報のワークスペース内（.devcontainer/.persist/gh）への永続化",
+  "options": {
+    "gitUserName": {
+      "type": "string",
+      "default": "",
+      "description": "git config --global user.name に設定する値（空の場合は設定しない）"
+    },
+    "gitUserEmail": {
+      "type": "string",
+      "default": "",
+      "description": "git config --global user.email に設定する値（空の場合は設定しない）"
+    }
+  },
+  "dependsOn": {
+    "ghcr.io/devcontainers/features/github-cli:1": {},
+    "ghcr.io/devcontainers/features/common-utils:2": {}
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "mhutchie.git-graph",
+        "donjayamanne.githistory",
+        "eamodio.gitlens"
+      ]
+    }
+  },
+  "onCreateCommand": "/usr/local/share/git-config/init-data.sh"
+}

@@ -5,7 +5,7 @@
   - `~/.config/opencode` → `.devcontainer/.persist/opencode/config`
   - `~/.local/share/opencode` → `.devcontainer/.persist/opencode/data`
   - `~/.local/state/opencode` → `.devcontainer/.persist/opencode/state`
-  - `.devcontainer/.persist/` は自身の `.gitignore`（`*`）で git の管理対象から外れます。`my-setup` と併用しても、単独でも同じです
+  - `.devcontainer/.persist/` は自身の `.gitignore`（`*`）で git の管理対象から外れます。`zsh` や `git-config` と併用しても、単独でも同じです
 
 ## my-setup 6.x からの移行
 
