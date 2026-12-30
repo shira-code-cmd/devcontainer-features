@@ -34,9 +34,9 @@ jobs:
           # HEAD は PR のマージ commit。1つ目の親が最新の main になる
           # （pull_request.base.sha は main が進んでも古いまま残ることがある）
           BASE_SHA="${BASE_SHA:-$(git rev-parse HEAD^1)}"
-          # README.md は release 時に自動生成され、NOTES.md はその材料なので対象外
+          # 説明だけの変更では version を上げなくてよいので、.md は対象外
           changed="$(git diff --name-only "${BASE_SHA}...HEAD" -- src \
-            | { grep -Ev '^src/[^/]*/(README|NOTES)\.md$' || true; } \
+            | { grep -Ev '^src/[^/]*/[^/]*\.md$' || true; } \
             | cut -d/ -f2 | sort -u)"
           status=0
           for feature in ${changed}; do
